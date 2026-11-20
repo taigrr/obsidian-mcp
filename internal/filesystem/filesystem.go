@@ -110,6 +110,9 @@ func (s *Service) WriteNote(params types.NoteWriteParams) error {
 	if mode == "" {
 		mode = "overwrite"
 	}
+	if mode != "overwrite" && mode != "append" && mode != "prepend" {
+		return fmt.Errorf("invalid write mode %q: must be overwrite, append, or prepend", mode)
+	}
 
 	fullPath, err := s.ResolvePath(path)
 	if err != nil {
@@ -513,6 +516,16 @@ func (s *Service) MoveNote(params types.MoveNoteParams) types.MoveResult {
 			OldPath: oldPath,
 			NewPath: newPath,
 			Message: fmt.Sprintf("Failed to resolve new path: %v", err),
+		}
+	}
+
+	// Compare resolved paths so aliases such as ./note.md cannot delete the source.
+	if oldFullPath == newFullPath {
+		return types.MoveResult{
+			Success: false,
+			OldPath: oldPath,
+			NewPath: newPath,
+			Message: "Source and target paths refer to the same note.",
 		}
 	}
 
