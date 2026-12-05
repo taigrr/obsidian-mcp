@@ -5,8 +5,8 @@ go 1.27.1
 toolchain go1.27.3
 
 require (
-	github.com/charmbracelet/fang v1.0.0
-	github.com/modelcontextprotocol/go-sdk v1.8.0
+	github.com/charmbracelet/fang v1.0.1
+	github.com/modelcontextprotocol/go-sdk v1.9.0
 	github.com/spf13/cobra v1.10.2
 	gopkg.in/yaml.v3 v3.0.1
 )
