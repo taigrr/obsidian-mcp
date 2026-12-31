@@ -22,7 +22,9 @@ func New(config *types.PathFilterConfig) *PathFilter {
 			".git/**",
 			"node_modules/**",
 			".DS_Store",
+			"**/.DS_Store",
 			"Thumbs.db",
+			"**/Thumbs.db",
 		},
 		allowedExtensions: []string{
 			".md",
